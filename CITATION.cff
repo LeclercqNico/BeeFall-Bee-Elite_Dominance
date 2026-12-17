@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+title: "Code for: Global bee occurrence records are increasingly concentrated on a small elite of species"
+type: software
+version: "1.0.0"
+date-released: "2026-12-17"
+license: MIT
+authors:
+  - family-names: "Leclercq"
+    given-names: "Nicolas"
+    orcid: "https://orcid.org/0000-0002-3317-6622"
+    affiliation: "Evolutionary Biology & Ecology (EBE), Université libre de Bruxelles (ULB), Brussels, Belgium; Naturalis Biodiversity Center, Leiden, Netherlands"
+  - family-names: "Marshall"
+    given-names: "Leon"
+    orcid: "https://orcid.org/0000-0002-7819-7005"
+    affiliation: "Naturalis Biodiversity Center, Leiden, Netherlands"
+  - family-names: "Ascher"
+    given-names: "John S."
+    orcid: "https://orcid.org/0000-0002-7887-2461"
+    affiliation: "National University of Singapore, Singapore; Lee Kong Chian Natural History Museum, Singapore"
+  - family-names: "Vereecken"
+    given-names: "Nicolas J."
+    orcid: "https://orcid.org/0000-0002-8858-4623"
+    affiliation: "Evolutionary Biology & Ecology (EBE), Université libre de Bruxelles (ULB), Brussels, Belgium"
