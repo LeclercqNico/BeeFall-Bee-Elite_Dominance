@@ -3,6 +3,10 @@
 Code for the analyses of the article, from the raw occurrence files to the figures, tables and numbers of the text.
 Author: Nicolas Leclercq.
 
+Citation: Leclercq, N., Marshall, L., Ascher, J. S. & Vereecken, N. J. Code for: Global bee occurrence records are
+increasingly concentrated on a small elite of species. Zenodo https://doi.org/10.5281/zenodo.25377620 (2026).
+This DOI always points to the latest archived version of the code.
+
 Run the scripts from the repository root (the folder with the empty file `.here`). Every script reads its paths and
 settings from `scripts/00_Config.R`; nothing has to be edited. The whole series runs with `scripts/Run_All.R`
 (see "Run the scripts").
