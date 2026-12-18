@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use this code, please cite it as below."
 title: "Code for: Global bee occurrence records are increasingly concentrated on a small elite of species"
 type: software
-version: "1.0.0"
-date-released: "2026-12-17"
+version: "1.0.1"
+date-released: "2026-12-18"
 license: MIT
 authors:
   - family-names: "Leclercq"
