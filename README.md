@@ -5,7 +5,9 @@ Author: Nicolas Leclercq.
 
 Citation: Leclercq, N., Marshall, L., Ascher, J. S. & Vereecken, N. J. Code for: Global bee occurrence records are
 increasingly concentrated on a small elite of species. Zenodo https://doi.org/10.5281/zenodo.25377620 (2026).
-This DOI always points to the latest archived version of the code.
+
+Data: Leclercq, N., Marshall, L., Ascher, J. S. & Vereecken, N. J. Data for: Global bee occurrence records are
+increasingly concentrated on a small elite of species. Zenodo https://doi.org/10.5281/zenodo.25334607 (2026).
 
 Run the scripts from the repository root (the folder with the empty file `.here`). Every script reads its paths and
 settings from `scripts/00_Config.R`; nothing has to be edited. The whole series runs with `scripts/Run_All.R`
@@ -13,13 +15,25 @@ settings from `scripts/00_Config.R`; nothing has to be edited. The whole series 
 
 ## Data provided
 
+In this repository (`data/`):
+
 | File | Content |
 |---|---|
 | `data/Checklist/FullIslandsChecklist_20260618.csv` | Island checklist of bees (differs slightly from the version published by Marshall et al.) |
-| `data/Shapefiles/states_parts_final.gpkg` | Countries, provinces and islands, split into mainland and island parts |
-| `data/Shapefiles/grid_world_10km.gpkg`, `grid_world_100km.gpkg` | Equal-area grids of 10 and 100 km over the land, each cell assigned to a province |
-| `data/Article1_Dominance/06_cache/Tax_tree_layout.rds` | Saved layout of the taxonomic tree of Fig. 3 (see Notes) |
 | `data/04_date_review/review_unusable_exact.csv` | Raw dates read by hand and judged unusable. Do not open and save it again: matching is done on the exact characters |
+
+On Zenodo, https://doi.org/10.5281/zenodo.25334607 (large files, each zipped except the last two lines):
+
+| File | Content | Where to put it |
+|---|---|---|
+| `states_parts_final` | Countries, provinces and islands, split into mainland and island parts (gpkg) | unzip in `data/Shapefiles/` |
+| `grid_world_10km`, `grid_world_100km` | Equal-area grids of 10 and 100 km over the land, each cell assigned to a province (gpkg) | unzip in `data/Shapefiles/` |
+| `world_public.zip` | The occurrence dataset: records after the ten filters and duplicate removal (output of script 12) | unzip in `data/40_products/` |
+| `30_build.zip` | All records with the step that removed them (`flat/`, output of script 12) | unzip in `data/` |
+| `funnel.csv`, `products_summary.csv`, `sources_in_products.csv`, `dup_sensitivity.csv` | Summaries written by script 12 | `data/40_products/` |
+| `Tax_tree_layout.rds` | Saved layout of the taxonomic tree of Fig. 3 (see Notes) | `data/Article1_Dominance/06_cache/` |
+
+After unzipping, the folders `data/40_products/world_public/` and `data/30_build/flat/` must exist.
 
 ## Data to download
 
@@ -33,22 +47,25 @@ settings from `scripts/00_Config.R`; nothing has to be edited. The whole series 
 
 Built once from public layers and provided as they were used (the scripts that built them are not part of the series).
 
-- `states_parts_final.gpkg`: Natural Earth map units and first-level provinces (large scale), obtained with the R
-  package rnaturalearth (Massicotte & South 2026, R package version 1.2.0.9000,
-  https://docs.ropensci.org/rnaturalearth/), with the island polygons of the global islands database of Sayre et al.
-  (2019, J. Oper. Oceanogr. 12: S47-S56; 30 m shoreline), as used by Marshall et al. (2026, Nature,
-  https://doi.org/10.1038/s41586-026-11325-6), and the island checklist of the same study. Each province is split into its polygons, every part is flagged as
-  mainland or island, and every part is assigned to a country (ISO 3 code and name).
+- `states_parts_final.gpkg`: the geometries are the Natural Earth map units and first-level provinces (large scale,
+  public domain), obtained with the R package rnaturalearth (Massicotte & South 2026, R package version 1.2.0.9000,
+  https://docs.ropensci.org/rnaturalearth/). Each province is split into its polygons, every part is flagged as
+  mainland or island, and every part is assigned to a country (ISO 3 code and name). Parts that intersect an island of
+  the island checklist carry the identifiers of these islands. The identifiers refer to the island polygons of the
+  global islands database of Sayre et al. (2019, https://doi.org/10.1080/1755876X.2018.1529714), as used by Marshall
+  et al. (2026, Nature, https://doi.org/10.1038/s41586-026-11325-6); the polygons of that database are not
+  redistributed here.
 - `grid_world_10km.gpkg`, `grid_world_100km.gpkg`: equal-area grids (EPSG:6933) covering the land. Each cell is
   assigned to the province part that contains its centre; cells shared by several parts go to the part holding most
   of 25 regular points of the cell.
 
 ## Data availability and reproducibility
 
-The records come from downloads dated 17 November 2026. If a link has expired or a source is no longer available, we
-recommend making a new extraction from each platform to work with the latest data; the counts will then differ slightly
-from the article. Anyone who wants to reproduce the results with exactly the same data as ours can request the files from
-the author.
+The records come from downloads dated 17 November 2026 or from published datasets. The dataset analysed in the article (the output of script 12,
+public sources only) is deposited on Zenodo (https://doi.org/10.5281/zenodo.25334607), so the analyses can be reproduced
+exactly without the raw files (see "Reproduce the analyses without the raw data"). If a link to a source has expired or a
+source is no longer available, we recommend making a new extraction from each platform to work with the latest data.
+The counts will then differ slightly from the article. The raw downloads themselves can be requested from the author.
 
 ## Occurrence data
 
@@ -103,6 +120,17 @@ the top of the file: `FROM` and `TO` (first and last script, by number, to resum
 the two long downloads, `FALSE` by default) and `SKIP` (scripts to leave out, for a source you do not have).
 The scripts can also be run one by one, in the same order. The files with a letter (`01a`, `04a`, `05a`, `07a`) and
 `00_Config.R`, `03_Import_Functions.R` and `13_Article_Setup.R` are read by the other scripts and are not run alone.
+
+### Reproduce the analyses without the raw data
+
+The scripts 14 to 30 can be run from the deposited dataset, without the occurrence files and without scripts 02 to 12.
+
+1. Download the files of the Zenodo record (https://doi.org/10.5281/zenodo.25334607) and place them as described in
+   "Data provided".
+2. Download the taxonomy and checklist, and the European trait data (see "Data to download"). The roads and the
+   occurrence files are not needed.
+3. Run `scripts/01_Checklist_Reference.R` once (it builds the reference set read by the analyses), then run the
+   scripts 14 to 30: in `scripts/Run_All.R`, set `FROM <- 14L` and run it.
 
 ### 1. Occurrence dataset (scripts 01 to 12)
 
